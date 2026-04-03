@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日AI资讯摘要 - {{ date }}</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f5f7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #333333; line-height: 1.6;">
+    <!-- Wrapper -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f5f7;">
+        <tr>
+            <td align="center" style="padding: 24px 16px;">
+                <!-- Main Container -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 680px; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+
+                    <!-- Header -->
+                    <tr>
+                        <td style="background-color: #1a73e8; padding: 28px 32px; text-align: center;">
+                            <h1 style="margin: 0; font-size: 22px; font-weight: 600; color: #ffffff; letter-spacing: 0.5px;">📰 每日AI资讯摘要</h1>
+                            <p style="margin: 8px 0 0 0; font-size: 15px; color: #d4e4fc;">{{ date }}</p>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding: 24px 32px;">
+                            {% for domain, items in groups.items() %}
+                            <!-- Domain Section: {{ domain }} -->
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 28px;">
+                                <tr>
+                                    <td style="padding-bottom: 12px; border-bottom: 2px solid #1a73e8;">
+                                        <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: #1a73e8;">{{ domain }}</h2>
+                                    </td>
+                                </tr>
+                                {% for item in items %}
+                                <tr>
+                                    <td style="padding: 16px 0; {% if not loop.last %}border-bottom: 1px solid #eef0f2;{% endif %}">
+                                        <!-- News Item -->
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                                <td>
+                                                    <!-- Title + Importance Badge -->
+                                                    <p style="margin: 0 0 6px 0;">
+                                                        <a href="{{ item.url }}" style="font-size: 16px; font-weight: 600; color: #1a73e8; text-decoration: none;" target="_blank">{{ item.title }}</a>
+                                                        {% if item.importance.value == "高" %}
+                                                        <span style="display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: 12px; font-weight: 500; color: #ffffff; background-color: #d93025; border-radius: 10px; vertical-align: middle;">{{ item.importance.value }}</span>
+                                                        {% elif item.importance.value == "中" %}
+                                                        <span style="display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: 12px; font-weight: 500; color: #ffffff; background-color: #f9ab00; border-radius: 10px; vertical-align: middle;">{{ item.importance.value }}</span>
+                                                        {% else %}
+                                                        <span style="display: inline-block; margin-left: 8px; padding: 1px 8px; font-size: 12px; font-weight: 500; color: #ffffff; background-color: #9aa0a6; border-radius: 10px; vertical-align: middle;">{{ item.importance.value }}</span>
+                                                        {% endif %}
+                                                    </p>
+                                                    <!-- Source -->
+                                                    <p style="margin: 0 0 8px 0; font-size: 13px; color: #5f6368;">来源：{{ item.source }}</p>
+                                                    <!-- Summary -->
+                                                    <p style="margin: 0; font-size: 14px; color: #3c4043; line-height: 1.7;">{{ item.summary }}</p>
+                                                    {% if not item.ai_generated %}
+                                                    <p style="margin: 6px 0 0 0; font-size: 12px; color: #d93025; font-style: italic;">⚠️ AI摘要生成失败，使用原始摘要</p>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </table>
+                            {% endfor %}
+                        </td>
+                    </tr>
+
+                    <!-- Footer: Statistics -->
+                    <tr>
+                        <td style="background-color: #f8f9fa; padding: 20px 32px; border-top: 1px solid #eef0f2;">
+                            <h3 style="margin: 0 0 12px 0; font-size: 15px; font-weight: 600; color: #3c4043;">📊 搜集统计</h3>
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #5f6368;">搜集总数</td>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #3c4043; text-align: right; font-weight: 500;">{{ stats.total_count }} 条</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #5f6368;">大模型（LLM）</td>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #3c4043; text-align: right; font-weight: 500;">{{ stats.llm_count }} 条</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #5f6368;">OCR/文件解析</td>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #3c4043; text-align: right; font-weight: 500;">{{ stats.ocr_count }} 条</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #5f6368;">搜集耗时</td>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #3c4043; text-align: right; font-weight: 500;">{{ "%.1f"|format(stats.collection_time) }} 秒</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #5f6368;">报告日期</td>
+                                    <td style="padding: 4px 0; font-size: 13px; color: #3c4043; text-align: right; font-weight: 500;">{{ stats.date }}</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Bottom Bar -->
+                    <tr>
+                        <td style="background-color: #1a73e8; padding: 12px 32px; text-align: center;">
+                            <p style="margin: 0; font-size: 12px; color: #d4e4fc;">每日AI资讯摘要 — 自动生成于 {{ date }}</p>
+                        </td>
+                    </tr>
+
+                </table>
+                <!-- End Main Container -->
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

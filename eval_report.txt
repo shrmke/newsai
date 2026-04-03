@@ -1,0 +1,69 @@
+原始资讯: 224 条
+筛选保留: 21 条
+最终摘要: 21 条
+============================================================
+你好！我是资深 AI 工程师。仔细研读了你提供的原始数据、筛选结果和最终摘要后，我对这个自动资讯筛选系统的表现有了全面的评估。
+
+总的来说，系统能够抓取到像 `NVFP4 on Desktop Blackwell`、`SGLang 支持 DeepSeek 3.2` 这样极具价值的硬核技术资讯，这说明它对“大模型”和“前沿技术”有一定的嗅觉。但是，在**“日常维护与重大更新的边界区分”**、**“信息源的忠实度”**以及**“垂直领域（OCR/文档解析）的深度挖掘”**上，还有很大的优化空间。
+
+以下是具体的评审意见：
+
+### 1. 误保留（不该保留却保留了）
+
+系统目前最大的问题是**没有严格遵循“不关心日常维护更新”和“不关心人尽皆知的老项目（仅做了微小变动）”的规则**。
+
+*   **[5] PaddlePaddle/PaddleFormers**
+    *   **原因：** 尽管它是大模型库，但近期的更新内容是 `suppoort modeling_pp.py`、`Fix protobuf 7 bug`、`offline data bin merger`。这属于典型的**日常 Bug 修复和基础功能维护**，并非“重大版本更新”或“架构创新”。
+*   **[13] PaddlePaddle/FastDeploy**
+    *   **原因：** 近期更新全是 CI 调整 (`[CI] Replace ci...`, `Temporarily disable...`) 和基础 Bug 修复 (`Fix updating weight`)。这属于纯粹的工程维护，对大模型算法工程师毫无信息增量。
+*   **[15] modelscope/evalscope**
+    *   **原因：** 更新日志仅为 `update; update; [Feature] update unify subset`。信息量极低，属于常规的小步迭代维护。
+*   **[17] Denghaoyuan123/Awesome-RL-VLA** 与 **[18] Jiaaqiliu/Awesome-VLA-Robotics**
+    *   **原因：** 这是典型的 `Awesome-*` 论文收集仓库。更新内容仅仅是“加了几篇新论文”（`add AtomVLA`, `add humanoid and navigation papers`）。除非仓库本身提出了新的分类学框架，否则这类“收藏夹更新”不应作为独立的技术突破资讯推送给高级工程师。
+*   **[1] Sift – local hybrid search CLI**
+    *   **原因：** 这是一个基于 BM25 和 Qwen 的本地搜索 CLI 工具。虽然用了模型，但属于“现有算法的工程封装/组合”，缺乏算法或架构上的创新，处于可留可不留的边缘（偏向不留）。
+
+### 2. 误过滤（该保留却被过滤了）
+
+系统在过滤时，错杀了一些完全命中用户痛点（特别是 OCR 与文档解析、新模型前沿讨论）的高价值资讯。
+
+*   **[113] allenai/olmOCR**
+    *   **原始描述：** Toolkit for linearizing PDFs for LLM datasets/training.
+    *   **被错杀原因：** 可能因为没有列出“近期更新”。
+    *   **应保留理由：** 这完全命中了用户**“LLM 和 OCR/文档解析结合领域”**的最核心痛点（为大模型提取 PDF 数据）。这是一个由顶级机构 (AllenAI) 出品的针对性极强的工具，即使是初次发现，也绝对该推送给用户。
+*   **[157] kreuzberg-dev/html-to-markdown**
+    *   **原始描述：** ...Kreuzberg is a fast, polyglot document intelligence engine with a Rust core. It extracts structured data from 56+ document formats using streaming parsers and built-in OCR...
+    *   **应保留理由：** 名字看起来像普通前端工具，但描述里明确写了包含“文档智能引擎”、“Rust 核心”和**“内置 OCR”**。系统没有深挖描述文本，漏掉了这个与 OCR/文档解析强相关的硬核工程项目。
+*   **[16] Eval awareness in Claude Opus 4.6’s BrowseComp performance**
+    *   **应保留理由：** 涉及未正式大规模曝光的前沿模型（Claude Opus 4.6）以及模型评估（Eval awareness）的核心话题，完全符合“新模型/重大更新”的范畴。
+
+### 3. 摘要质量评审
+
+**优点：**
+*   结构非常清晰，提取了 `重要性`、`领域` 和 `来源`。
+*   对硬核技术内容的翻译和提炼很到位。例如 **[2] NVFP4** 中“突破英伟达人为封锁”一词，精准抓取了原文 `explicitly blocks` 的极客抗争精神，阅读体验极佳；**[8] llama.cpp** 中对 `RVV`、`GEMM` 等底层指令集和算子的保留也很专业。
+
+**致命缺陷（严重幻觉）：**
+*   **[20] Reading $\neq$ Seeing: Diagnosing and Closing the Typography Gap in Vision-Language Models**
+    *   **原文截断处：** "...evaluating font family, size, style, and color recognition across 26 fonts, four " (在此处截断)。
+    *   **摘要产出：** “...评估了15个SOTA VLM，发现其颜色识别好但字体样式检测差...通过合成样本LoRA微调可显著提升...作者已开源相关评估框架...”
+    *   **评价：** **极差！这是典型的 LLM 幻觉（知识泄露）。** 系统因为原文被截断，擅自动用了自带的预训练知识库补齐了这篇论文的具体实验细节（15个SOTA、LoRA微调、开源等）。作为一个“资讯处理”系统，**绝对不能无中生有地添加原文未提供的信息**。这在工程严谨性上是减分的。
+
+### 4. 筛选 Prompt 改进建议
+
+为了解决上述问题，建议对 LLM 的 System Prompt 进行如下重点规则的增加和修改：
+
+#### 建议增加/修改的规则（可直接复制进 Prompt）：
+
+1.  **【严格定义“重大更新”，过滤日常维护】（针对误保留问题 1）**
+    *   *新增规则：* “对于 GitHub 仓库的更新，**严禁保留**仅包含以下内容的条目：修复 Bug (Fix)、修改配置文件 (yaml/json)、CI/CD 调整 (Actions/Docker)、依赖升级 (Bump/Upgrade)、文档拼写错误修复。只有明确提及‘支持了新的知名模型’、‘核心架构重构’、‘引入了新的训练/推理算子或量化方法’时才可保留。”
+2.  **【拒绝“收藏夹”类项目】（针对误保留问题 2）**
+    *   *新增规则：* “过滤所有以收集资源为主要目的的项目（如 `Awesome-*` 列表、论文合集、Prompt 集合）。除非该项目本身提出了一种新的技术标准或评测基准代码库。”
+3.  **【提升特定领域的权重：OCR/文档解析】（针对误过滤问题）**
+    *   *修改规则：* 将“与文档OCR直接相关的研究”深化为 -> “**对包含以下关键词的项目给予最高权重并保留**：文档智能 (Document Intelligence)、多模态文档解析、PDF转Markdown (PDF to Markdown/Linearize)、版面分析 (Layout Analysis)、端到端 OCR 模型。无论其是否有最新更新，只要属于该领域的硬核工具或模型，一律保留。”
+4.  **【杜绝总结时的幻觉】（针对摘要质量问题）**
+    *   *新增规则：* “**忠实原文底线**：在撰写摘要时，如果原始文本是不完整的（如句子被截断），请仅基于已有文本提炼核心意图。**严禁**使用你的外部知识库去脑补、填充被截断的数据、实验结果或论文结论。不知为不知，直接说明‘文章探讨了某某问题’即可。”
+5.  **【区分算法突破与纯工程套壳】（细化“不关心”项）**
+    *   *新增规则：* “排除仅仅是将大模型 API 套壳成 CLI、浏览器插件或普通 SaaS 产品的项目。重点保留在底层做 Token 优化（如内存管理、新序列化格式）、显存优化（量化、并行）或检索算法改进（如引入新的重排/融合机制）的工程项目。”
+
+通过加入这 5 条强有力的约束，系统的“信噪比”（Signal-to-Noise Ratio）将会有质的提升，能真正成为高级 AI 工程师每日必看的效率神器。
